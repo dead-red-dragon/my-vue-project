@@ -56,13 +56,13 @@ button:focus-visible {
 
 .card {
   padding: 2em;
-}
+} 
 
 #app {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
+  max-width: 2280px;
+  margin: 0;
+  padding: 0;
+  text-align: center;   
 }
 
 @media (prefers-color-scheme: light) {
