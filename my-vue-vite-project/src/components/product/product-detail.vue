@@ -166,14 +166,13 @@ defineProps<{
   border-radius: 6px;
   cursor: pointer;
   transition: background-color 0.2s;
-  margin-top: auto; /* Прижимаем кнопку к низу */
+  margin-top: auto;
 }
 
 .buy-button:hover {
   background: #45a049;
 }
 
-/* Адаптивность */
 @media (max-width: 1024px) {
   .product-main {
     gap: 30px;
@@ -226,7 +225,7 @@ defineProps<{
   }
   
   .buy-button {
-    margin-top: 20px; /* Убираем auto на мобильных */
+    margin-top: 20px;
   }
 }
 

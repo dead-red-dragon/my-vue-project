@@ -43,7 +43,6 @@
   background: #e0e0e0;
 }
 
-/* Адаптивность для мобильных */
 @media (max-width: 768px) {
   .sidebar {
     width: 100%;
