@@ -28,7 +28,7 @@
             <p>{{ product.description }}</p>
           </div>
           
-          <button class="buy-button">Добавить в корзину</button>
+          <button class="buy-button" @click="$emit('buy-product')">Добавить в корзину</button>
         </div>
       </div>
     </div>
@@ -42,6 +42,11 @@ import starsRaiting from './stars-raiting.vue'
 defineProps<{
   product: Product
 }>()
+
+defineEmits<{
+  (e: 'buy-product'): void
+}>()
+
 </script>
 
 <style scoped>

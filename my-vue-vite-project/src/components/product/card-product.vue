@@ -24,6 +24,7 @@
 <script setup lang="ts">
 import type { Product } from '../../Types/Product'
 import StarsRaiting from './stars-raiting.vue'
+
 defineProps<{
   product: Product
 }>()

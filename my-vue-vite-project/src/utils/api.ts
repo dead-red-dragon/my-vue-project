@@ -1,6 +1,48 @@
 import type { Product } from "../Types/Product";
+import axios from 'axios';
 
-export const getProducts = ():Product[] => JSON.parse(productsStr);
+const BASE_URL = 'https://fakestoreapi.com';
+const HTTPBIN_URL = 'https://httpbin.org';
+
+export async function getAllProducts(): Promise<Product[]> {
+  try {
+    const response = await axios.get<Product[]>(`${BASE_URL}/products`);
+    return response.data;
+  } 
+  catch (error) {
+    console.error('АШИПКА НИЧЕ НЕ ЗАГРУЗИЛОСЯ!!!', error);
+    throw error;
+  }
+}
+
+export async function getProduct(id: number): Promise<Product> {
+  try {
+    const response = await axios.get<Product>(`${BASE_URL}/products/${id}`);
+    return response.data;
+  } 
+  catch (error) {
+    console.error(`АШИПКА!!! ид продукта: ${id}:`, error);
+    throw error; 
+  }
+}
+
+
+export async function sendDataToServer(data: any): Promise<any> {
+  try {
+    const response = await axios.post(`${HTTPBIN_URL}/post`, data, {
+      headers: {
+        'Content-Type': 'application/json',
+      }
+    });
+    return response;
+  } 
+  catch (error) {
+    console.error('Возникла страшная ошибка при отправке заказа на сервер!:', error);
+    throw error;
+  }
+}
+
+export const getAllProductsFromJson = ():Product[] => JSON.parse(productsStr);
 
 
 export const productsStr = `[{
