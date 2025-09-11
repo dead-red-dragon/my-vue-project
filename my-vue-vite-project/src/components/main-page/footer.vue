@@ -1,6 +1,6 @@
 <template>
   <footer class="footer">
-    <p>© 2024 Мое приложение</p>
+    <p>© 2025 Мое приложение</p>
   </footer>
 </template>
 

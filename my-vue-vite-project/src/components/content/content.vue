@@ -4,7 +4,7 @@
             <button @click="CancelSelectProduct" class="back-button">
             ← Назад к списку товаров
             </button>
-            <order-page v-if = 'isOrderProduct' :product="selectedProduct" @submit="SendOrder" />
+            <order-page v-if = 'isOrderProduct' :product="selectedProduct" @sendOrder="SendOrder" />
             <product-detail v-else :product="selectedProduct" @buy-product="isOrderProduct = true"/>
         </div>
 
@@ -101,7 +101,7 @@ import CardProduct from '../product/card-product.vue'
     products.value.push(e);
     if(e.price > maxPrice.value) maxPrice.value = e.price;
     if(e.price < minPrice.value) minPrice.value = e.price;
-    
+    filtredProducts.value = products.value;
     createProductView.value = false;
   } 
 

@@ -25,8 +25,8 @@
           <DxValidationRule type="required" message="Обязательное поле"/>
           <DxValidationRule 
             type="pattern" 
-            :pattern="/^[а-яА-ЯёЁ\s]{5,}$/" 
-            message="Только кириллица, минимум 5 символов"
+            :pattern="/^(?=\S*(?:\s+\S+){2}\s*$).{5,}$/" 
+            message="Только кириллица, минимум 5 символов, и три слова"
           />
         </DxItem>
         
