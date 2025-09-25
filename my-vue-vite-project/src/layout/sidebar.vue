@@ -1,25 +1,47 @@
 <template>
   <aside class="sidebar">
-    <div class="nav-item">
+    <div class="nav-item" @click="goToHome">
       <i class="dx-icon dx-icon-home"></i>
       <span>Главная</span>
     </div>
-    <div class="nav-item">
+    <div v-if = "authStore.isAuthorized" class="nav-item" @click="goToCreateProduct">
       <i class="dx-icon dx-icon-folder"></i>
-      <span>Не главная</span>
+      <span>Создать товар</span>
     </div>
-    <div class="nav-item">
+    <div class="nav-item" @click="goToShoppingCart">
       <i class="dx-icon dx-icon-check"></i>
-      <span>Совсем не главная</span>
+      <span>Корзина</span>
     </div>
-    <div class="nav-item">
+    <div class="nav-item" @click="goToAboutPage">
       <i class="dx-icon dx-icon-event"></i>
-      <span>Вобще левая</span>
+      <span>О магазине</span>
     </div>
   </aside>
 </template>
 
 <script setup lang="ts">
+import { useRouter } from 'vue-router';
+import { useAuthorizationStore } from '../stores/authorization-store';
+
+
+const authStore = useAuthorizationStore();
+const router = useRouter();
+
+const goToHome = () => {
+  router.push('/');
+};
+
+const goToCreateProduct = () => {
+  router.push('/create-product');
+};
+
+const goToShoppingCart = () => {
+  router.push('/shopping-cart');
+};
+
+const goToAboutPage = () => {
+  router.push('/about');
+};
 </script>
 
 <style scoped>
@@ -57,5 +79,4 @@
     margin-bottom: 0;
   }
 }
-
 </style>

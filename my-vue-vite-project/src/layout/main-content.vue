@@ -6,7 +6,7 @@
       <my-sidebar />
       
       <main class="main-content">
-        <content/>
+        <router-view />
       </main>
     </div>
 
@@ -18,7 +18,6 @@
   import MyHeader from './header.vue'
   import MySidebar from './sidebar.vue'
   import MyFooter from './footer.vue' 
-  import content from '../content/content.vue'
 </script>
 
 

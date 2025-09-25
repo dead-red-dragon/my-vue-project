@@ -44,16 +44,16 @@
 </template>
 
 <script setup lang="ts">
-import CardProduct from '../product/card-product.vue'
-  import productDetail from '../product/product-detail.vue'
-  import { getAllProducts } from '../../utils/api'
+import CardProduct from '../components/product/mini-product.vue'
+  import productDetail from '../components/product/product-detail.vue'
+  import { getAllProducts } from '../utils/api'
   import { ref, onMounted } from 'vue'
-  import type { Product } from '../../Types/Product'
-  import OrderPage from '../order-page/order-page.vue' 
-  import Search from '../search-bar/search-bar.vue' 
-  import type { SearchObject } from '../../Types/SearchObject'
+  import type { Product } from '../Types/Product'
+  import OrderPage from './order-form-page.vue' 
+  import Search from '../components/search-bar/search-bar.vue' 
+  import type { FilterObject } from '../Types/SearchObject'
   import { DxButton } from 'devextreme-vue'
-  import createProductForm from '../product/create-product.vue'
+  import createProductForm from './create-product-page.vue'
   
   
   const products = ref<Product[]>([])
@@ -91,10 +91,10 @@ import CardProduct from '../product/card-product.vue'
     else isOrderProduct.value = false;
   }
 
-  const onSearch = (e:SearchObject)=>{
+  const onSearch = (e:FilterObject)=>{
     filtredProducts.value = products.value.filter(s=>s.title.toLowerCase().includes(e.productName.toLowerCase())
-                                                     && s.price >= e.minPrice 
-                                                     && s.price <= e.maxPrice)
+                                                     && s.price >= e.minFiltrPrice 
+                                                     && s.price <= e.maxFiltrPrice)
   }
 
   const onAddProduct = (e:Product) =>{

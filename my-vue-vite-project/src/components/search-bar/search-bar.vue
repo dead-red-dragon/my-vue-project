@@ -4,79 +4,59 @@
     <div class="section-filter">
         <span class="search-label">Поиск по названию:</span>
         <DxTextBox
+            v-model = "filterObj.productName" 
             placeholder="Поиск товара..."
             :showClearButton="true"
-            @valueChanged="(e)=>searchText = e.value"
             class="search-box"
         >
         </DxTextBox>
     </div>
     <div class="section-filter">
       <div class="search-label">
-        Цена: {{ priceRange[0] }} - {{ priceRange[1] }}
+        Цена: {{ filterObj.minFiltrPrice }} - {{ filterObj.maxFiltrPrice }}
       </div>
       <DxRangeSlider
-        :min="minPrice"
-        :max="maxPrice"
-        :start="priceRange[0]"
-        :end="priceRange[1]"
+        :min="productStore.minPrice"
+        :max="productStore.maxPrice"
+        :start="filterObj.minFiltrPrice"
+        :end="filterObj.maxFiltrPrice"
         :step="10"
         tooltip-enabled
-        @valueChanged="(e)=>priceRange = [e.value[0], e.value[1]]"
+        @valueChanged="(e)=>{
+          filterObj.minFiltrPrice = e.value[0]; 
+          filterObj.maxFiltrPrice = e.value[1]
+          }"
         class="price-slider"
       />
     </div>
 
     <DxButton
-        icon="search"
-        text="Найти товары"
+        text="Очистить"
         type="default"
         styling-mode="contained"
         class="custom-button"
-        @click="onClick"
+        @click="onClear"
     />
 
   </div>
 </template>
 
 <script lang="ts" setup>
-import { ref, watch } from 'vue'
+import { ref } from 'vue'
 import { DxTextBox } from 'devextreme-vue/text-box'
 import { DxButton } from 'devextreme-vue/button'
 import { DxRangeSlider } from 'devextreme-vue/range-slider'
-import type { SearchObject } from '../../Types/SearchObject';
+import type { FilterObject } from '../../Types/SearchObject';
+import { useProductStore } from '../../stores/product-store';
 
-const props = defineProps<{
-  minPrice?: number
-  maxPrice?: number
-}>()
+var productStore = useProductStore();
 
-const emit = defineEmits<{
-  (e: 'changeSearch', value: SearchObject): void
-}>()
+const filterObj = ref<FilterObject>(productStore.filter);
 
-const minPrice = ref(props.minPrice ?? 0)
-const maxPrice = ref(props.maxPrice ?? 1000)
-
-watch(()=>[props.minPrice, props.maxPrice],
-    ([newMin, newMax])=>{ 
-        minPrice.value = newMin ?? 0; 
-        maxPrice.value = newMax ?? 1000; 
-        priceRange.value = [minPrice.value, maxPrice.value];
-    }
-);
-
-const searchText = ref('')
-const priceRange = ref<[number, number]>([minPrice.value, maxPrice.value])
-
-function onClick() {
-  emit('changeSearch', {
-    productName:searchText.value, 
-    minPrice:priceRange.value[0], 
-    maxPrice:priceRange.value[1]});
+const onClear = () => {
+  filterObj.value = productStore.getDefaultFilterObj();
+  productStore.filter = filterObj.value;
 }
-
-
 </script>
 
 

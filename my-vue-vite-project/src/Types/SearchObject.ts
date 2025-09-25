@@ -1,6 +1,6 @@
 
-export interface SearchObject {
+export interface FilterObject {
     productName: string;
-    minPrice: number;
-    maxPrice: number;
+    minFiltrPrice: number;
+    maxFiltrPrice: number;
 }

@@ -11,18 +11,18 @@ export async function getAllProducts(): Promise<Product[]> {
   } 
   catch (error) {
     console.error('АШИПКА НИЧЕ НЕ ЗАГРУЗИЛОСЯ!!!', error);
-    throw error;
+    return [];
   }
 }
 
-export async function getProduct(id: number): Promise<Product> {
+export async function getProduct(id: number): Promise<Product|null> {
   try {
     const response = await axios.get<Product>(`${BASE_URL}/products/${id}`);
     return response.data;
   } 
   catch (error) {
     console.error(`АШИПКА!!! ид продукта: ${id}:`, error);
-    throw error; 
+    return null;
   }
 }
 
@@ -38,7 +38,7 @@ export async function sendDataToServer(data: any): Promise<any> {
   } 
   catch (error) {
     console.error('Возникла страшная ошибка при отправке заказа на сервер!:', error);
-    throw error;
+    return null;
   }
 }
 

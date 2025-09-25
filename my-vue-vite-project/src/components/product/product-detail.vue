@@ -28,7 +28,8 @@
             <p>{{ product.description }}</p>
           </div>
           
-          <button class="buy-button" @click="$emit('buy-product')">Добавить в корзину</button>
+          <slot name = "button-bar" style="button-bur">
+          </slot>
         </div>
       </div>
     </div>
@@ -42,11 +43,6 @@ import starsRaiting from './stars-raiting.vue'
 defineProps<{
   product: Product
 }>()
-
-defineEmits<{
-  (e: 'buy-product'): void
-}>()
-
 </script>
 
 <style scoped>
@@ -161,111 +157,7 @@ defineEmits<{
   margin: 0;
 }
 
-.buy-button {
-  background: #4caf50;
-  color: white;
-  border: none;
-  padding: 15px 30px;
-  font-size: 16px;
-  font-weight: 600;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: background-color 0.2s;
+.button-bar {
   margin-top: auto;
-}
-
-.buy-button:hover {
-  background: #45a049;
-}
-
-@media (max-width: 1024px) {
-  .product-main {
-    gap: 30px;
-  }
-  
-  .product-title {
-    font-size: 22px;
-  }
-  
-  .product-price {
-    font-size: 28px;
-  }
-}
-
-@media (max-width: 768px) {
-  .product-detail {
-    padding: 15px;
-  }
-  
-  .product-main {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-  
-  .product-image {
-    padding: 15px;
-  }
-  
-  .product-image img {
-    max-height: 300px;
-  }
-  
-  .product-title {
-    font-size: 20px;
-  }
-  
-  .product-price {
-    font-size: 24px;
-  }
-  
-  .product-category,
-  .product-rating {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 5px;
-  }
-  
-  .label {
-    min-width: auto;
-  }
-  
-  .buy-button {
-    margin-top: 20px;
-  }
-}
-
-@media (max-width: 480px) {
-  .product-detail {
-    padding: 10px;
-  }
-  
-  .product-image {
-    padding: 10px;
-  }
-  
-  .product-image img {
-    max-height: 250px;
-  }
-  
-  .product-title {
-    font-size: 18px;
-  }
-  
-  .product-price {
-    font-size: 20px;
-  }
-  
-  .buy-button {
-    padding: 12px 24px;
-    font-size: 14px;
-  }
-  
-  .product-description h2 {
-    font-size: 16px;
-  }
-  
-  .product-description p {
-    font-size: 14px;
-  }
 }
 </style>

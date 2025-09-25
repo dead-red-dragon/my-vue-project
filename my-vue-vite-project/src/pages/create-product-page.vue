@@ -83,6 +83,7 @@
                 stylingMode="contained"
                 @click="onSubmit"
                 :disabled = "!isValidForm"
+                :focusStateEnabled="false" 
             />
             <DxButton
                 text="Отмена"
@@ -90,6 +91,7 @@
                 width="200px"
                 stylingMode="contained"
                 @click="onCancel"
+                :focusStateEnabled="false" 
             />
         </div>
     </div>
@@ -112,12 +114,12 @@ import {
 } from 'devextreme-vue/form';
 import { alert} from 'devextreme/ui/dialog';
 import DxButton from 'devextreme-vue/button';
-import type { Product } from '../../Types/Product';
+import type { Product } from '../Types/Product';
+import { useRouter } from 'vue-router';
+import { useProductStore } from '../stores/product-store';
 
-const emit = defineEmits<{
-  (e: 'submit', product: Product): void
-  (e: 'cancel'): void
-}>()
+const router = useRouter();
+const productStore = useProductStore();
 
 const product = reactive<Product>({
   id: Date.now(),
@@ -158,13 +160,13 @@ async function onSubmit() {
       alert('Форма не валидна!', 'Ашипка!!');
       return
     }
+    productStore.AddProduct(product);
     alert('Данные сохранены!', 'Успех!');
-    emit('submit', { ...product });
-
+    router.push('/');
 }
 
 function onCancel() {
-  emit('cancel');
+  router.back();
 }
 
 </script>

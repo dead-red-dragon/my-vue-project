@@ -1,8 +1,18 @@
 <template>
-  <div class="order-page">
+  <div class="order-form">
     <h2>Оформление заказа</h2>
     
-    <CardProduct :product="product"/>
+    <div class="items-list">
+        <OrderItemProduct
+          v-for="item in cartStore.items"
+          :key="item.product.id"
+          :item="item"
+        />
+        <div class="total">
+          <strong>Итого: {{ cartStore.formatPrice(cartStore.totalPrice) }}</strong>
+        </div>
+
+      </div>
     
     <DxForm :form-data="formData" ref="formRef">
       <DxGroupItem caption="Есть ли у вас промокод?">
@@ -157,18 +167,15 @@ import {
   DxGroupItem
 } from 'devextreme-vue/form'
 import { ref, watch } from 'vue'
-import { sendDataToServer } from '../../utils/api'
 import type { Order } from '../../Types/Order'
-import CardProduct from '../product/card-product.vue'
-import type { Product } from '../../Types/Product'
 import { alert} from 'devextreme/ui/dialog';
-
-defineProps<{
-  product: Product
-}>()
+import { useCartStore } from '../../stores/shopping-cart-store';
+import OrderItemProduct from '../../components/product/order-item-product.vue'
+  
+const cartStore = useCartStore();
 
 const emit = defineEmits<{
-  (e: 'send-order', result: boolean): void
+  (e: 'send-order', result: Order): void
 }>()
 
 const formData = ref({
@@ -183,7 +190,8 @@ const formData = ref({
     cardCvv: '',
   },
   promoCode: '',
-  agreeWithTerms: false
+  agreeWithTerms: false,
+  productsList: cartStore.items
 })
 
 const formRef = ref()
@@ -214,21 +222,19 @@ const submitOrder = async () => {
 
     const orderData: Order = formData.value
     console.log('вот что мы отправляем: ' + JSON.stringify(orderData, null, 2));
-    await sendDataToServer(orderData);
-    alert('Данные сохранены!', 'Успех!');
-    emit('send-order', true)
-    
-  } catch (error) {
+    emit('send-order', orderData)
+    alert('Данные сохранены!', 'Успех!');    
+  } 
+  catch (error) {
     console.error('Возникла ошибка при отправке заказа:', error);
     alert('Ничего не получилось!', 'Это провал!');
-    emit('send-order', false)
   }
 }
 
 </script>
 
 <style scoped>
-.order-page {
+.order-form {
   display: flex;
   flex-direction: column;
   gap: 15px;
@@ -263,5 +269,19 @@ const submitOrder = async () => {
 :deep(.dx-button) {
   margin-top: 20px !important;
   padding: 12px !important;
+}
+
+.items-list {
+  max-height: 400px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  margin-bottom: 20px;
+}
+
+.total {
+  font-size: 18px;
+  text-align: right;
+  margin:8px;
 }
 </style>

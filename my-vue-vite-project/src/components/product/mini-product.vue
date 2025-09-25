@@ -1,7 +1,7 @@
 <template>
   <div class="card">
     <div class="card-image">
-      <img :src="product.image" :alt="product.title" />
+      <img :src="product.image" :alt="product.title" @click="$emit('product-click', $props.product)"/>
     </div>
     
     <div class="card-content">
@@ -17,17 +17,32 @@
             :rate="product.rating.rate"
         />
       </div>
+      <DxButton 
+        class="buy-button" 
+        :disabled="product.id == -1" 
+        :focusStateEnabled="false"
+        @click="$emit('buy-click', $props.product)">
+          Добавить в корзину
+      </DxButton>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import type { Product } from '../../Types/Product'
-import StarsRaiting from './stars-raiting.vue'
+  import type { Product } from '../../Types/Product'
+  import StarsRaiting from './stars-raiting.vue'
+  import { DxButton } from 'devextreme-vue';
 
-defineProps<{
-  product: Product
-}>()
+  const props = defineProps<{
+    product: Product
+  }>()
+
+  const emit = defineEmits<{
+    (e: 'product-click', payload: Product): void
+    (e: 'buy-click', payload: Product): void
+  }>();
+
+
 </script>
 
 <style scoped>
@@ -59,6 +74,7 @@ defineProps<{
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
+  cursor: pointer;
 }
 
 .card-content {
@@ -90,5 +106,23 @@ defineProps<{
   font-weight: bold;
   color: #2a2a2a;
   margin: 0;
+}
+
+.buy-button { 
+  background: #4caf50;
+  color: white;
+  border: none;
+  padding: 0px 10px 5px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  margin-top: 10px;
+  align-items: center;
+}
+
+.buy-button:hover {
+  background: #45a049;
 }
 </style>
